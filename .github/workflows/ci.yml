@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Wie in den anderen edo-Repos läuft alles auf dem eigenen Runner (Labels self-hosted,
+# Linux, X64) und kostet nichts. Dafür muss für dieses Repo einmal ein Runner angemeldet
+# sein. Die Repository-Variable LINUX_RUNNER (JSON, z. B. "ubuntu-24.04" mit
+# Anführungszeichen) schaltet ohne Code-Änderung auf GitHub-Server um; das geht vom
+# Actions-Budget des Kontos ab.
+
+jobs:
+  test:
+    name: Analyse und Tests
+    runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '["self-hosted","Linux","X64"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+      - run: flutter pub get
+      # Warnungen und Fehler brechen ab, Hinweise (Stil) noch nicht.
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+
+  apk:
+    name: Android-APK
+    needs: test
+    runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '["self-hosted","Linux","X64"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - if: env.ANDROID_HOME == ''
+        name: Android SDK des eigenen Runners
+        run: echo "ANDROID_HOME=$HOME/Android/Sdk" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+      - run: flutter pub get
+      # Release-Build, mit dem Debug-Schlüssel signiert (android/app/build.gradle.kts):
+      # lässt sich direkt auf dem eigenen Telefon installieren, ist aber nichts für einen Store.
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: edo-dc-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
