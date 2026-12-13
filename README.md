@@ -36,7 +36,8 @@ Die APK ist mit dem Debug-Schlüssel signiert: Sie lässt sich direkt auf dem ei
 Telefon installieren, ist aber nichts für einen Store.
 
 CI (`.github/workflows/ci.yml`) prüft bei jedem Push auf `main` Analyse und Tests und
-baut die APK als Artefakt `edo-dc-apk`. Sie läuft auf den Standard-Runnern von GitHub,
+baut die APK als Artefakt `edo-dc-apk`. Bei jedem Push auf `main` legt sie die APK
+auch als Release „Neueste APK“ ab (Tag `latest`, Datei `edo-dc.apk`). Sie läuft auf den Standard-Runnern von GitHub,
 die für öffentliche Repos kostenlos sind. Wird das Repo privat, schaltet die
 Repository-Variable `LINUX_RUNNER` (`["self-hosted","Linux","X64"]`) auf den eigenen Runner.
 

@@ -31,6 +31,8 @@ jobs:
   apk:
     name: Android-APK
     needs: test
+    permissions:
+      contents: write # für das Release mit der APK
     runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@v7
@@ -58,3 +60,19 @@ jobs:
           name: edo-dc-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+      # Bei jedem Push auf main: die APK als Release „Neueste APK“ (Tag latest) ablegen,
+      # damit sie ohne Entpacken direkt aufs Telefon geladen werden kann.
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        name: APK als Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk edo-dc.apk
+          git tag -f latest
+          git push -f origin latest
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest edo-dc.apk --clobber
+            gh release edit latest --notes "Stand: ${GITHUB_SHA::7}"
+          else
+            gh release create latest edo-dc.apk --title "Neueste APK" --notes "Stand: ${GITHUB_SHA::7}" --latest
+          fi
