@@ -9,16 +9,14 @@ on:
 permissions:
   contents: read
 
-# Wie in den anderen edo-Repos läuft alles auf dem eigenen Runner (Labels self-hosted,
-# Linux, X64) und kostet nichts. Dafür muss für dieses Repo einmal ein Runner angemeldet
-# sein. Die Repository-Variable LINUX_RUNNER (JSON, z. B. "ubuntu-24.04" mit
-# Anführungszeichen) schaltet ohne Code-Änderung auf GitHub-Server um; das geht vom
-# Actions-Budget des Kontos ab.
+# Das Repo ist öffentlich: Standard-Runner von GitHub kosten hier nichts und gehen nicht
+# vom Actions-Budget des Kontos ab. Wird das Repo privat, auf den eigenen Runner
+# umstellen: Repository-Variable LINUX_RUNNER auf ["self-hosted","Linux","X64"] (JSON).
 
 jobs:
   test:
     name: Analyse und Tests
-    runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '["self-hosted","Linux","X64"]') }}
+    runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
@@ -33,11 +31,11 @@ jobs:
   apk:
     name: Android-APK
     needs: test
-    runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '["self-hosted","Linux","X64"]') }}
+    runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@v7
       - if: env.ANDROID_HOME == ''
-        name: Android SDK des eigenen Runners
+        name: Android SDK des eigenen Runners (GitHub-Server haben es schon)
         run: echo "ANDROID_HOME=$HOME/Android/Sdk" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v6
         with:
