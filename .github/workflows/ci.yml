@@ -34,9 +34,13 @@ jobs:
     runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '"ubuntu-24.04"') }}
     steps:
       - uses: actions/checkout@v7
-      - if: env.ANDROID_HOME == ''
-        name: Android SDK des eigenen Runners (GitHub-Server haben es schon)
-        run: echo "ANDROID_HOME=$HOME/Android/Sdk" >> "$GITHUB_ENV"
+      # GitHub-Server bringen ANDROID_HOME mit; nur auf dem eigenen Runner fehlt es.
+      # (Ein `if: env.ANDROID_HOME` sieht die Umgebung der Maschine nicht, daher in der Shell.)
+      - name: Android SDK finden
+        run: |
+          if [ -z "${ANDROID_HOME:-}" ] && [ -d "$HOME/Android/Sdk" ]; then
+            echo "ANDROID_HOME=$HOME/Android/Sdk" >> "$GITHUB_ENV"
+          fi
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
