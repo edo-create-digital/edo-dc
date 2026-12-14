@@ -1,21 +1,50 @@
-MIT License
+Copyright (c) 2026 edo - create digital. Alle Rechte vorbehalten.
+All rights reserved.
 
-Copyright (c) 2026 edo-create-digital
+Deutsch
+-------
+Dieses Repository und alle darin enthaltenen Inhalte – insbesondere
+der Programmcode von edo-dc, die Gestaltung (Farben, Symbole,
+Bildschirmentwürfe und Bildschirmfotos), Texte und Dokumentation – sind
+urheberrechtlich geschützt und Eigentum von edo - create digital.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Nutzung, Vervielfältigung, Änderung, Weitergabe, Veröffentlichung,
+Unterlizenzierung und Verkauf sind nur mit vorheriger schriftlicher Erlaubnis
+von edo - create digital gestattet. Das Recht, edo-dc wirtschaftlich zu
+verwerten, steht ausschließlich edo - create digital zu.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Nutzende Personen erhalten Nutzungsrechte an edo-dc ausschließlich nach dem
+Endnutzer-Lizenzvertrag (`legal/EULA_de.md`) oder nach ihrem gesonderten Vertrag
+mit edo - create digital und nur in dessen Umfang.
+Ein Zugriff auf dieses Repository begründet keine Nutzungsrechte; Mitwirkende
+dürfen die Inhalte nur im Auftrag von edo - create digital für die Entwicklung
+verwenden.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+„edo-dc“ und „edo - create digital“ sind Namen von edo - create digital.
+Ihre Verwendung bedarf der Erlaubnis.
+
+Bestandteile Dritter (z. B. Flutter, Programmbibliotheken, Schriften) stehen
+unter ihren eigenen Lizenzen; diese bleiben unberührt.
+
+English
+-------
+This repository and all of its contents – in particular the source code, the
+design (colours, icons, screen designs and screenshots), texts and
+documentation – are protected by copyright and owned by edo - create digital.
+
+Use, reproduction, modification, distribution, publication, sublicensing and
+sale are permitted only with the prior written permission of
+edo - create digital. The right to exploit edo-dc commercially belongs
+exclusively to edo - create digital.
+
+Users receive rights to use edo-dc solely under the end user licence agreement
+(`legal/EULA_de.md`) or under their separate contract with edo - create digital,
+and only to the extent stated there.
+Access to this repository does not grant any rights of use; contributors may
+use the contents only on behalf of edo - create digital for development.
+
+"edo-dc" and "edo - create digital" are names of edo - create digital. Their
+use requires permission.
+
+Third-party components (e.g. Flutter, libraries, fonts) remain under their own
+licences.

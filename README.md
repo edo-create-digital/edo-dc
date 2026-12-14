@@ -72,7 +72,8 @@ Apricot, Sand und Tinte mit einem Dart im Bull, auf dunklem Grund. Neu zeichnen 
 
 ## Lizenzen
 
-- Code: MIT, siehe `LICENSE`.
+- Code: proprietär, alle Rechte vorbehalten, siehe `LICENSE` und `legal/EULA_de.md` (Entwurf).
+  Fassungen bis 14.12.2026 standen unter MIT.
 - Logos „edo-dc“ und „edo - create digital“ (`assets/branding/`, `design/logo/`):
-  Marke von edo - create digital, nicht unter MIT.
+  Marke von edo - create digital.
 - Schriften Poppins und Inter: SIL Open Font License 1.1, siehe `assets/licenses/`.
